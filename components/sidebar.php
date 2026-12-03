@@ -216,6 +216,11 @@ if ($username == 'planogrambypass') {
                             <li class="submenu-item ">
                                 <a href="sync.php">Sync All</a>
                             </li>
+
+                            <li class="submenu-item ">
+                                <a href="sync_master.php">Sync Master</a>
+                            </li>
+
                         </ul>
                     </li>
                     
