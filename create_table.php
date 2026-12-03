@@ -1756,6 +1756,122 @@ foreach ($table_list_items as $r) {
 
 
 
+$create_pos_promo_print_log = [
+	'CREATE TABLE IF NOT EXISTS pos_promo_print_log (
+	    pos_promo_print_log_key BIGSERIAL PRIMARY KEY,
+	    idstore VARCHAR(32) NOT NULL,
+	    print_date DATE NOT NULL DEFAULT CURRENT_DATE,
+	    cashierid VARCHAR(50),
+	    sku_list TEXT,
+	    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	    CONSTRAINT uq_promo_print_store_date
+	        UNIQUE (idstore, print_date)
+	);'
+];
+
+foreach ($create_pos_promo_print_log as $r) {
+	$connec->exec($r);
+}
+
+
+$create_pos_reguler_print_log = [
+	'CREATE TABLE IF NOT EXISTS pos_reguler_print_log (
+	    pos_reguler_print_log_key BIGSERIAL PRIMARY KEY,
+	    idstore VARCHAR(32) NOT NULL,
+	    print_date DATE NOT NULL DEFAULT CURRENT_DATE,
+	    cashierid VARCHAR(50),
+	    sku_list TEXT,
+	    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	    CONSTRAINT uq_reguler_print_store_date
+	        UNIQUE (idstore, print_date)
+	);'
+];
+
+foreach ($create_pos_reguler_print_log as $r) {
+	$connec->exec($r);
+}
+	
+
+
+
+
+$create_in_perubahan_harga = [
+	'CREATE TABLE IF NOT EXISTS in_perubahan_harga (
+		id varchar(36) NOT NULL,
+		ns_id int4 NULL,
+		sku varchar(36) NULL,
+		price int8 NULL,
+		tanggal date NULL,
+		price_level varchar(40) NULL,
+		jam varchar NULL,
+		CONSTRAINT in_perubahan_harga_pkey PRIMARY KEY (id)
+	);'
+];
+
+foreach ($create_in_perubahan_harga as $r) {
+	$connec->exec($r);
+}
+
+
+$create_log_print_promo_berakhir = [
+	'CREATE TABLE IF NOT EXISTS public.log_print_promo_berakhir (
+	    id          BIGSERIAL PRIMARY KEY,
+	    idstore     VARCHAR(50)  NOT NULL,
+	    cashierid   VARCHAR(50),
+	    sku_list    TEXT,
+	    print_date  DATE         NOT NULL DEFAULT CURRENT_DATE,
+	    insertdate  TIMESTAMP    NOT NULL DEFAULT NOW()
+	);',
+	'CREATE INDEX IF NOT EXISTS idx_log_print_promo_berakhir_store_date
+	    ON public.log_print_promo_berakhir (idstore, print_date);'
+];
+
+foreach ($create_log_print_promo_berakhir as $r) {
+	$connec->exec($r);
+}
+
+
+$create_pos_mchecklist_lpk = [
+	'CREATE TABLE IF NOT EXISTS pos_mchecklist_lpk (
+		id SERIAL PRIMARY KEY,
+		kode VARCHAR(50) NOT NULL UNIQUE,
+		kegiatan TEXT NOT NULL,
+		urutan INT NOT NULL DEFAULT 0,
+		is_active BOOLEAN NOT NULL DEFAULT TRUE,
+		created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);'
+];
+
+foreach ($create_pos_mchecklist_lpk as $r) {
+	$connec->exec($r);
+}
+
+// CREATE TABLE `pos_tchecklist_lpk_log` (
+//   `id` INT(11) NOT NULL AUTO_INCREMENT,
+//   `cashierid` VARCHAR(100) NOT NULL,
+//   `salesdate` VARCHAR(50) NOT NULL,
+//   `kode` VARCHAR(50) NOT NULL,
+//   `kegiatan` TEXT NOT NULL,
+//   `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+//   PRIMARY KEY (`id`)
+// ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+$create_pos_tchecklist_lpk_log = [
+	'CREATE TABLE IF NOT EXISTS pos_tchecklist_lpk_log (
+		id SERIAL PRIMARY KEY,
+		cashierid VARCHAR(100) NOT NULL,
+		salesdate VARCHAR(50) NOT NULL,
+		kode VARCHAR(50) NOT NULL,
+		kegiatan TEXT NOT NULL,
+		created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);'
+];
+
+foreach ($create_pos_tchecklist_lpk_log as $r) {
+	$connec->exec($r);
+}
 
 ?>
 
