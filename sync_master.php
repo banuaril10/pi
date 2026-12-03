@@ -77,7 +77,7 @@ function sync_master_lpk_checklist(){
 			console.log(dataResult);
 			var dataResult = JSON.parse(dataResult);
 
-			$('#notif').html("<font style='color: green'>"+dataResult.msg+"</font>");
+			$('#notif').html("<font style='color: green'>"+dataResult.message+"</font>");
 			$("#overlay").fadeOut(300);
 			// location.reload();
 			
